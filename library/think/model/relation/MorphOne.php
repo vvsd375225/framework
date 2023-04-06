@@ -209,7 +209,7 @@ class MorphOne extends Relation
         $data[$this->morphKey]  = $this->parent->$pk;
         $data[$this->morphType] = $this->type;
 
-        $model = new $this->model();
+        $model = new $this->model($data);
 
         return $model->save() ? $model : false;
     }
