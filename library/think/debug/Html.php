@@ -47,9 +47,9 @@ class Html
         $request     = Request::instance();
         $contentType = $response->getHeader('Content-Type');
         $accept      = $request->header('accept');
-        if (strpos($accept, 'application/json') === 0 || $request->isAjax()) {
+        if ((is_string($accept) && strpos($accept, 'application/json') === 0) || $request->isAjax()) {
             return false;
-        } elseif (!empty($contentType) && strpos($contentType, 'html') === false) {
+        } elseif (!empty($contentType) && (is_string($contentType) && strpos($contentType, 'html') === false)) {
             return false;
         }
         // 获取基本信息
