@@ -317,7 +317,7 @@ class TagLib
             $name = '$' . $name;
         }
         $this->tpl->parseVar($name);
-        $this->tpl->parseVarFunction($name);
+        $this->tpl->parseVarFunction($name, false);
         return $name;
     }
 
